@@ -1,10 +1,39 @@
 services:
   rabbitmq:
     image: rabbitmq:4-management
-    container_name: rabbitmq-aula
-    ports:
-      - "5672:5672"
-      - "15672:15672"
+    container_name: rabbitmq-taotenshin
     environment:
       RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  notificacao-saas:
+    build: .
+    container_name: notificacao-saas
+    environment:
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN}
+      TWILIO_PHONE_NUMBER: ${TWILIO_PHONE_NUMBER}
+      TWILIO_CONTENT_SID: ${TWILIO_CONTENT_SID}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: guest
+      RABBITMQ_PASSWORD: guest
+      SPRING_PROFILES_ACTIVE: docker
+    ports:
+      - "8081:8081"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: on-failure
+
+networks:
+  default:
+    name: taotenshin-network
