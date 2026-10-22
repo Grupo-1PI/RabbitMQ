@@ -14,9 +14,9 @@ services:
       timeout: 5s
       retries: 5
 
-  notificacao-saas:
+  filamq:
     build: .
-    container_name: notificacao-saas
+    container_name: taotenshin-filamq
     environment:
       TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID}
       TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN}
@@ -28,7 +28,7 @@ services:
       RABBITMQ_PASSWORD: guest
       SPRING_PROFILES_ACTIVE: docker
     ports:
-      - "8081:8080"
+      - "8081:8081"
     depends_on:
       rabbitmq:
         condition: service_healthy
