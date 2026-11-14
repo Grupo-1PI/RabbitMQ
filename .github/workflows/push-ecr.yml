@@ -27,7 +27,7 @@ on:
       ecr_repository:
         description: 'Nome do repositório no ECR'
         required: true
-        default: 'tao-tenshin-backend'
+        default: 'tao-tenshin-filamq'
         type: string
 
 jobs:
